@@ -3,19 +3,22 @@ layout: default
 title: Miniposts
 ---
 
-{% for post in site.posts %}
-  {% if post.tags contains 'minipost' %}
-    <p>
-      <a id="minipost-{{ post.date | date: "%Y-%m-%d-%H-%M-%S"}}">
-        <h2>
-          <a href="#minipost-{{ post.date | date: "%Y-%m-%d-%H-%M-%S" }}">{{ post.title }}</a>
+<h1 class="page-title">Miniposts</h1>
+
+<div class="minipost-list">
+  {% for post in site.posts %}
+    {% if post.tags contains 'minipost' %}
+      <article class="minipost-item" id="minipost-{{ post.date | date: '%Y-%m-%d-%H-%M-%S' }}">
+        <h2 class="minipost-title">
+          <a href="#minipost-{{ post.date | date: '%Y-%m-%d-%H-%M-%S' }}">{{ post.title }}</a>
         </h2>
-      </a>
 
-      {{post.content}}
+        <div class="minipost-body">
+          {{ post.content }}
+        </div>
 
-      <small>{{ post.date | date: "%Y/%m/%d %H:%M:%S" }}</small>
-    </p>
-    <br>
-  {% endif %}
-{% endfor %}
+        <time class="minipost-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y/%m/%d %H:%M:%S" }}</time>
+      </article>
+    {% endif %}
+  {% endfor %}
+</div>

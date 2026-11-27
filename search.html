@@ -1,22 +1,23 @@
 ---
 layout: default
+title: 検索
 ---
 
-<h1 class="post-title">検索</h1>
+<h1 class="page-title">検索</h1>
 
-<p>
-    タイトル, 本文, タグを fuzzy 検索します
+<p class="search-description">
+  タイトル、本文、タグを fuzzy 検索します
 </p>
 
-<p>
-    <input id="searchtext" onkeyup="javascript:refreshSearchResult(value)"></textarea>
-</p>
+<div class="search-box">
+  <input id="searchtext" class="search-input" type="search" placeholder="キーワードを入力..." onkeyup="javascript:refreshSearchResult(value)" aria-label="検索キーワード">
+</div>
 
 <ul id="results"></ul>
 
 <p>
-    powered by <a href="https://lunrjs.com/">lunr.js</a>
+  <small>powered by <a href="https://lunrjs.com/">lunr.js</a></small>
 </p>
 
-<script type="text/javascript" src="https://unpkg.com/lunr/lunr.js"></script>
-<script type="text/javascript" src="{{ site.url }}/assets/javascript/search.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script type="text/javascript" src="{{ '/assets/javascript/search.js' | relative_url }}"></script>
