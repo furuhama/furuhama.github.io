@@ -1,74 +1,65 @@
 <!doctype html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html lang="{{ site.lang | default: 'ja-jp' }}">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <meta name="viewport" content="width=device-width">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     {% seo %}
 
-    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
-    <link rel="shortcut icon" type="image/png" href="{{ site.url }}/favicon.png?">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
-    <script type="text/javascript" src="{{ site.url }}/assets/javascript/switch.js"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}{% if site.github.build_revision %}?v={{ site.github.build_revision }}{% endif %}">
+    <link rel="shortcut icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script type="text/javascript" src="{{ '/assets/javascript/switch.js' | relative_url }}"></script>
   </head>
 
   <body>
-    <div class="wrapper">
-      <header>
+    <script>
+      if (document.cookie.split(';').some(function(item) { return item.trim().indexOf('dark=true') === 0; })) {
+        document.body.classList.add('dark');
+      }
+    </script>
 
-        <a href="{{ site.url }}/"> <h1>{{ site.title | default: site.github.repository_name }}</h1></a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title | default: site.github.repository_name }}</a>
 
-        <p>{{ site.description | default: site.github.project_tagline }}</p>
+        <nav class="site-nav" aria-label="Site navigation">
+          <div class="nav-links">
+            <a href="{{ '/about' | relative_url }}" title="About">About</a>
+            <a href="{{ '/miniposts' | relative_url }}" title="Miniposts">Miniposts</a>
+            <a href="{{ '/tools' | relative_url }}" title="Tools">Tools</a>
+            <a class="nav-icon" href="{{ '/search' | relative_url }}" aria-label="Search" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a class="nav-icon" href="https://github.com/{{ site.github_username }}" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a class="nav-icon" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS Feed" title="RSS Feed"><i class="fa-solid fa-rss"></i></a>
+          </div>
 
-        <p class="view">
-          <a href="{{ site.url }}/about"><i class="fas fa-portrait fa-2x"></i></a>
-          <a href="https://github.com/{{ site.github_username }}"><i class="fab fa-github fa-2x"></i></a>
-          <a href="{{ site.url }}/feed.xml"><i class="fas fa-rss fa-2x"></i></a>
-          <a href="{{ site.url }}/miniposts"><i class="fas fa-ghost fa-2x"></i></a>
-          <a href="{{ site.url }}/tools"><i class="fas fa-hammer fa-2x"></i></a>
-          <a href="{{ site.url }}/search"><i class="fas fa-search fa-2x"></i></a>
-        </p>
+          <div class="theme-switch-wrapper" title="Toggle dark mode">
+            <i class="fa-regular fa-sun" aria-hidden="true"></i>
+            <label class="switch" for="theme-toggle">
+              <input type="checkbox" id="theme-toggle" aria-label="Toggle dark mode">
+              <span class="slider round"></span>
+            </label>
+            <i class="fa-regular fa-moon" aria-hidden="true"></i>
+          </div>
+        </nav>
+      </div>
+    </header>
 
-        <!-- main posts -->
-
-        <p class="view">
-          Posts:
-          <small>
-            {% for post in site.posts %}
-              {% unless post.tags contains 'minipost' %}
-                <br>{{ post.date | date: "%Y/%m/%d" }} <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-              {% endunless %}
-            {% endfor %}
-          </small>
-        </p>
-
-        <!-- Toggle switch -->
-
-        <p class="view">
-          <i class="far fa-sun fa-sm"></i>
-
-          <label class="switch">
-            <input type="checkbox">
-            <span class="slider round"></span>
-          </label>
-
-          <i class="far fa-moon fa-sm"></i>
-        </p>
-
-      </header>
-
-      <section>
-
+    <main class="site-main">
+      <div class="content-container">
         {{ content }}
+      </div>
+    </main>
 
-        <hr>
-
-        <small>{{ site.maintain_message }}</small>
-      </section>
-    </div>
-
-    <script src="{{ '/assets/js/scale.fix.js' | relative_url }}"></script>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        {% if site.description %}
+          <p class="footer-tagline">{{ site.description }}</p>
+        {% endif %}
+        <p class="footer-maintain">{{ site.maintain_message }}</p>
+      </div>
+    </footer>
 
   {% if site.google_analytics %}
     <script>

@@ -1,36 +1,40 @@
-// Confirm cookie value on load
-window.onload = function() {
-  var cookieDarkModeArray = document.cookie.split(';').filter((item) => item.includes('dark='));
-
-  // if cookie `dark` is set to `true`, initialize pages with dark mode
-  if (cookieDarkModeArray.length !== 0 && cookieDarkModeArray[0].includes('true')) {
-    document.querySelector('input[type="checkbox"]').checked = true;
-
-    toggleColorToDark();
-  };
+const isDarkCookieEnabled = () => {
+  return document.cookie
+    .split(';')
+    .some((item) => item.trim().indexOf('dark=true') === 0);
 };
 
-// Toggle colormode when checkbox is toggled
+const toggleColorToDark = () => {
+  document.body.classList.add('dark');
+};
+
+const toggleColorToLight = () => {
+  document.body.classList.remove('dark');
+};
+
 document.addEventListener('DOMContentLoaded', () => {
-  var checkbox = document.querySelector('input[type="checkbox"]');
+  const checkbox =
+    document.getElementById('theme-toggle') ||
+    document.querySelector('input[type="checkbox"]');
+
+  if (isDarkCookieEnabled()) {
+    toggleColorToDark();
+    if (checkbox) {
+      checkbox.checked = true;
+    }
+  }
+
+  if (!checkbox) {
+    return;
+  }
 
   checkbox.addEventListener('change', () => {
     if (checkbox.checked) {
-      document.cookie = "dark=true; path=/";
-
+      document.cookie = 'dark=true; path=/; SameSite=Lax';
       toggleColorToDark();
     } else {
-      document.cookie = "dark=false; path=/";
-
+      document.cookie = 'dark=false; path=/; SameSite=Lax';
       toggleColorToLight();
     }
   });
 });
-
-toggleColorToDark = () => {
-  document.body.className = "dark";
-};
-
-toggleColorToLight = () => {
-  document.body.className = "";
-};
