@@ -16,8 +16,7 @@
 title: バベルの図書館は完成しない
 lang: ja-jp
 description: >-
-  Extended outer memory module<br>
-  for my poor native memory.
+  External memory module for my poor built-in memory.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://furuhama.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 github_username: furuhama
